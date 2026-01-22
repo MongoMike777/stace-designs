@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stace Designs - Embroidery Generator</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #8B5A6B;
+            --primary-light: #C4A0AC;
+            --primary-dark: #5D3A47;
+            --accent: #D4AF37;
+            --bg-cream: #FDF8F5;
+            --bg-white: #FFFFFF;
+            --text-dark: #2D2D2D;
+            --text-muted: #6B6B6B;
+            --shadow: 0 4px 20px rgba(139, 90, 107, 0.15);
+            --shadow-lg: 0 8px 40px rgba(139, 90, 107, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--bg-cream) 0%, #F5EBE6 100%);
+            min-height: 100vh;
+            color: var(--text-dark);
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .logo-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: var(--shadow);
+        }
+
+        .logo-icon svg {
+            width: 32px;
+            height: 32px;
+            fill: white;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3rem;
+            font-weight: 700;
+            color: var(--primary-dark);
+            letter-spacing: -0.5px;
+        }
+
+        .tagline {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            font-weight: 300;
+            margin-top: 5px;
+        }
+
+        .card {
+            background: var(--bg-white);
+            border-radius: 24px;
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            margin-bottom: 30px;
+        }
+
+        .input-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            font-weight: 500;
+            margin-bottom: 10px;
+            color: var(--text-dark);
+            font-size: 0.95rem;
+        }
+
+        .text-input {
+            width: 100%;
+            padding: 18px 24px;
+            font-size: 1.5rem;
+            font-family: 'Playfair Display', serif;
+            border: 2px solid #E8E0DC;
+            border-radius: 16px;
+            background: var(--bg-cream);
+            color: var(--text-dark);
+            transition: all 0.3s ease;
+            text-align: center;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .text-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(139, 90, 107, 0.1);
+        }
+
+        .text-input::placeholder {
+            color: #C4B8B3;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-top: 8px;
+        }
+
+        .options-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .option-card {
+            padding: 20px;
+            background: var(--bg-cream);
+            border-radius: 16px;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .option-card:hover {
+            border-color: var(--primary-light);
+        }
+
+        .slider-container {
+            margin-top: 15px;
+        }
+
+        .slider {
+            width: 100%;
+            height: 8px;
+            border-radius: 4px;
+            background: #E8E0DC;
+            -webkit-appearance: none;
+            appearance: none;
+            cursor: pointer;
+        }
+
+        .slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            box-shadow: 0 2px 8px rgba(139, 90, 107, 0.3);
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .slider::-webkit-slider-thumb:hover {
+            transform: scale(1.1);
+        }
+
+        .slider-value {
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+            margin-top: 10px;
+        }
+
+        .color-options {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+        }
+
+        .color-btn {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            border: 3px solid transparent;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15);
+        }
+
+        .color-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .color-btn.selected {
+            border-color: var(--text-dark);
+            transform: scale(1.15);
+        }
+
+        .stitch-options {
+            display: flex;
+            gap: 15px;
+            margin-top: 15px;
+        }
+
+        .stitch-btn {
+            flex: 1;
+            padding: 12px;
+            border: 2px solid #E8E0DC;
+            border-radius: 12px;
+            background: white;
+            cursor: pointer;
+            font-family: 'Inter', sans-serif;
+            font-weight: 500;
+            color: var(--text-muted);
+            transition: all 0.3s ease;
+        }
+
+        .stitch-btn:hover {
+            border-color: var(--primary-light);
+        }
+
+        .stitch-btn.selected {
+            border-color: var(--primary);
+            background: var(--primary);
+            color: white;
+        }
+
+        .preview-section {
+            background: var(--bg-cream);
+            border-radius: 16px;
+            padding: 25px;
+            margin-bottom: 30px;
+        }
+
+        .preview-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .preview-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .stat {
+            text-align: center;
+            padding: 15px;
+            background: white;
+            border-radius: 12px;
+        }
+
+        .stat-value {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary);
+        }
+
+        .stat-label {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: 5px;
+        }
+
+        .generate-btn {
+            width: 100%;
+            padding: 20px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            font-family: 'Inter', sans-serif;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            border: none;
+            border-radius: 16px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: var(--shadow);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-lg);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .generate-btn:disabled {
+            background: #C4B8B3;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .generate-btn svg {
+            width: 24px;
+            height: 24px;
+        }
+
+        .instructions {
+            background: linear-gradient(135deg, #F8F4F2 0%, #F0E8E4 100%);
+            border-radius: 20px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+
+        .instructions h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .steps {
+            display: grid;
+            gap: 15px;
+        }
+
+        .step {
+            display: flex;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+        .step-number {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 600;
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        .step-text {
+            font-size: 0.95rem;
+            line-height: 1.6;
+            color: var(--text-dark);
+            padding-top: 4px;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 30px;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: var(--primary);
+            text-decoration: none;
+        }
+
+        .success-toast {
+            position: fixed;
+            bottom: 30px;
+            left: 50%;
+            transform: translateX(-50%) translateY(100px);
+            background: #4CAF50;
+            color: white;
+            padding: 16px 32px;
+            border-radius: 12px;
+            font-weight: 500;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+            transition: transform 0.3s ease;
+            z-index: 1000;
+        }
+
+        .success-toast.show {
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 20px 15px;
+            }
+
+            h1 {
+                font-size: 2rem;
+            }
+
+            .card {
+                padding: 25px 20px;
+            }
+
+            .text-input {
+                font-size: 1.2rem;
+                padding: 15px 20px;
+            }
+
+            .options-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .preview-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                    </svg>
+                </div>
+                <div>
+                    <h1>Stace Designs</h1>
+                    <p class="tagline">Custom Embroidery for Brother SE700</p>
+                </div>
+            </div>
+        </header>
+
+        <div class="card">
+            <div class="input-group">
+                <label for="text-input">What would you like to embroider?</label>
+                <input 
+                    type="text" 
+                    id="text-input" 
+                    class="text-input" 
+                    placeholder="Enter text or initials..."
+                    maxlength="20"
+                    autocomplete="off"
+                >
+                <div class="char-count"><span id="char-count">0</span> / 20 characters</div>
+            </div>
+
+            <div class="options-grid">
+                <div class="option-card">
+                    <label>Letter Size</label>
+                    <div class="slider-container">
+                        <input type="range" class="slider" id="size-slider" min="5" max="40" value="15">
+                        <div class="slider-value"><span id="size-value">15</span>mm</div>
+                    </div>
+                </div>
+
+                <div class="option-card">
+                    <label>Thread Color</label>
+                    <div class="color-options">
+                        <button class="color-btn selected" data-color="C41E3A" style="background: #C41E3A" title="Red"></button>
+                        <button class="color-btn" data-color="1E3A8A" style="background: #1E3A8A" title="Navy"></button>
+                        <button class="color-btn" data-color="166534" style="background: #166534" title="Forest Green"></button>
+                        <button class="color-btn" data-color="7C2D12" style="background: #7C2D12" title="Brown"></button>
+                        <button class="color-btn" data-color="581C87" style="background: #581C87" title="Purple"></button>
+                        <button class="color-btn" data-color="000000" style="background: #000000" title="Black"></button>
+                        <button class="color-btn" data-color="D4AF37" style="background: #D4AF37" title="Gold"></button>
+                        <button class="color-btn" data-color="EC4899" style="background: #EC4899" title="Pink"></button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="option-card" style="margin-bottom: 30px;">
+                <label>Stitch Type</label>
+                <div class="stitch-options">
+                    <button class="stitch-btn selected" data-type="satin">Satin (Filled)</button>
+                    <button class="stitch-btn" data-type="running">Running (Outline)</button>
+                </div>
+            </div>
+
+            <div class="preview-section" id="preview-section" style="display: none;">
+                <div class="preview-title">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                        <circle cx="12" cy="12" r="3"></circle>
+                    </svg>
+                    Design Preview
+                </div>
+                <div class="preview-stats">
+                    <div class="stat">
+                        <div class="stat-value" id="preview-width">--</div>
+                        <div class="stat-label">Width (mm)</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="preview-height">--</div>
+                        <div class="stat-label">Height (mm)</div>
+                    </div>
+                    <div class="stat">
+                        <div class="stat-value" id="preview-stitches">--</div>
+                        <div class="stat-label">Est. Stitches</div>
+                    </div>
+                </div>
+            </div>
+
+            <button class="generate-btn" id="generate-btn" disabled>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                    <polyline points="7 10 12 15 17 10"></polyline>
+                    <line x1="12" y1="15" x2="12" y2="3"></line>
+                </svg>
+                Generate .PES File
+            </button>
+        </div>
+
+        <div class="instructions">
+            <h3>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="12" cy="12" r="10"></circle>
+                    <path d="M12 16v-4"></path>
+                    <path d="M12 8h.01"></path>
+                </svg>
+                How to Use Your Design
+            </h3>
+            <div class="steps">
+                <div class="step">
+                    <div class="step-number">1</div>
+                    <div class="step-text"><strong>Generate</strong> your design and download the .PES file</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">2</div>
+                    <div class="step-text"><strong>Copy</strong> the file to a FAT32-formatted USB drive (root directory, not in a folder)</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">3</div>
+                    <div class="step-text"><strong>Insert</strong> the USB into your Brother SE700</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">4</div>
+                    <div class="step-text"><strong>Select</strong> the design from the USB menu on your machine</div>
+                </div>
+                <div class="step">
+                    <div class="step-number">5</div>
+                    <div class="step-text"><strong>Embroider!</strong> Position your hoop and press start</div>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>Made with ❤️ for the Brother SE700</p>
+            <p style="margin-top: 10px; font-size: 0.85rem;">
+                Supported characters: A-Z, 0-9, and common punctuation
+            </p>
+        </footer>
+    </div>
+
+    <div class="success-toast" id="success-toast">
+        ✓ Design downloaded successfully!
+    </div>
+
+    <script>
+        const textInput = document.getElementById('text-input');
+        const charCount = document.getElementById('char-count');
+        const sizeSlider = document.getElementById('size-slider');
+        const sizeValue = document.getElementById('size-value');
+        const generateBtn = document.getElementById('generate-btn');
+        const previewSection = document.getElementById('preview-section');
+        const colorBtns = document.querySelectorAll('.color-btn');
+        const stitchBtns = document.querySelectorAll('.stitch-btn');
+        const successToast = document.getElementById('success-toast');
+
+        let selectedColor = 'C41E3A';
+        let selectedStitch = 'satin';
+        let previewTimeout = null;
+
+        // Text input handling
+        textInput.addEventListener('input', () => {
+            const text = textInput.value;
+            charCount.textContent = text.length;
+            generateBtn.disabled = text.trim().length === 0;
+            updatePreview();
+        });
+
+        // Size slider
+        sizeSlider.addEventListener('input', () => {
+            sizeValue.textContent = sizeSlider.value;
+            updatePreview();
+        });
+
+        // Color selection
+        colorBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                colorBtns.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedColor = btn.dataset.color;
+            });
+        });
+
+        // Stitch type selection
+        stitchBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                stitchBtns.forEach(b => b.classList.remove('selected'));
+                btn.classList.add('selected');
+                selectedStitch = btn.dataset.type;
+                updatePreview();
+            });
+        });
+
+        // Preview update with debounce
+        async function updatePreview() {
+            clearTimeout(previewTimeout);
+            previewTimeout = setTimeout(async () => {
+                const text = textInput.value.trim();
+                if (!text) {
+                    previewSection.style.display = 'none';
+                    return;
+                }
+
+                try {
+                    const response = await fetch('/preview', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            text: text,
+                            size: parseInt(sizeSlider.value)
+                        })
+                    });
+
+                    if (response.ok) {
+                        const data = await response.json();
+                        document.getElementById('preview-width').textContent = data.width_mm;
+                        document.getElementById('preview-height').textContent = data.height_mm;
+                        document.getElementById('preview-stitches').textContent = 
+                            data.stitch_count > 1000 
+                                ? (data.stitch_count / 1000).toFixed(1) + 'k' 
+                                : data.stitch_count;
+                        previewSection.style.display = 'block';
+                    }
+                } catch (err) {
+                    console.error('Preview error:', err);
+                }
+            }, 300);
+        }
+
+        // Generate button
+        generateBtn.addEventListener('click', async () => {
+            const text = textInput.value.trim();
+            if (!text) return;
+
+            generateBtn.disabled = true;
+            generateBtn.innerHTML = `
+                <svg class="spinner" viewBox="0 0 24 24" style="animation: spin 1s linear infinite;">
+                    <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2" fill="none" stroke-dasharray="60 30"/>
+                </svg>
+                Generating...
+            `;
+
+            try {
+                const response = await fetch('/generate', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        text: text,
+                        size: parseInt(sizeSlider.value),
+                        stitch_type: selectedStitch,
+                        color: selectedColor
+                    })
+                });
+
+                if (response.ok) {
+                    const blob = await response.blob();
+                    const filename = response.headers.get('Content-Disposition')?.match(/filename="(.+)"/)?.[1] 
+                        || `${text.substring(0, 15)}.pes`;
+                    
+                    const url = URL.createObjectURL(blob);
+                    const a = document.createElement('a');
+                    a.href = url;
+                    a.download = filename;
+                    document.body.appendChild(a);
+                    a.click();
+                    document.body.removeChild(a);
+                    URL.revokeObjectURL(url);
+
+                    // Show success toast
+                    successToast.classList.add('show');
+                    setTimeout(() => successToast.classList.remove('show'), 3000);
+                } else {
+                    const error = await response.json();
+                    alert('Error: ' + (error.error || 'Failed to generate'));
+                }
+            } catch (err) {
+                alert('Network error. Please try again.');
+                console.error(err);
+            } finally {
+                generateBtn.disabled = false;
+                generateBtn.innerHTML = `
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                        <polyline points="7 10 12 15 17 10"></polyline>
+                        <line x1="12" y1="15" x2="12" y2="3"></line>
+                    </svg>
+                    Generate .PES File
+                `;
+            }
+        });
+
+        // Add spinner animation
+        const style = document.createElement('style');
+        style.textContent = `@keyframes spin { to { transform: rotate(360deg); } }`;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
